@@ -23667,7 +23667,7 @@ Please check the admin panel to approve.
                 depositRequestsRef.on('child_changed', async (snapshot) => {
                     const request = snapshot.val(); if (!request.invoiceId) return;
                     const localTx = transactionHistory.find(tx => tx.id === request.invoiceId);
-                    if (localTx && localTx.status !== request.status) {
+                    if (localTx && localTx.status !== request.status && !request.processedByServer) {
                         database.ref(`users/${uid}/transactions/${request.invoiceId}/status`).set(request.status);
                         if (request.status === 'succeeded') {
                             const isFirstDeposit = currentUserData.lastDepositDate === null;
@@ -23776,7 +23776,7 @@ Please check the admin panel to approve.
                 withdrawRequestsRef.on('child_changed', (snapshot) => {
                     const request = snapshot.val(); if (!request.id) return;
                     const localTx = transactionHistory.find(tx => tx.id === request.id);
-                    if (localTx && localTx.status !== request.status) {
+                    if (localTx && localTx.status !== request.status && !request.processedByServer) {
                         database.ref(`users/${uid}/transactions/${request.id}/status`).set(request.status);
                         if (request.status === 'succeeded') showNotification(`Your withdrawal of ${request.amount.toFixed(2)} USD is complete.`, 'win');
                         else if (request.status === 'rejected') {
@@ -27597,6 +27597,7 @@ Please check the admin panel to approve.
 
                                 if (walletType === 'bonus') {
                                     await updateBalances({ bonusChange: amount });
+                                    await database.ref(`users/${uid}/maxBonusLimit`).set(firebase.database.ServerValue.increment(amount));
                                 } else {
                                     await updateBalances({ realChange: amount });
                                 }
