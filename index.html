@@ -24162,6 +24162,7 @@
                             }, 50);
                         } else {
                             document.title = 'IX Broker';
+                            try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'ix-tab-title', title: 'IX Broker' }, '*'); } catch (e) {}
                             authContainer.style.display = 'flex';
                             mainAppWrapper.style.display = 'none';
                             if (isAppInitialized) {
@@ -27768,7 +27769,14 @@ Timestamp: ${new Date().toISOString()}
                     const nextTitle = tabMarket
                         ? `${tabArrow} ${liveVal.toFixed(tabDec)} ${tabMarket}`
                         : `${tabArrow} ${liveVal.toFixed(tabDec)}`;
-                    if (document.title !== nextTitle) document.title = nextTitle;
+                    if (document.title !== nextTitle) {
+                        document.title = nextTitle;
+                        try {
+                            if (window.parent && window.parent !== window) {
+                                window.parent.postMessage({ type: 'ix-tab-title', title: nextTitle }, '*');
+                            }
+                        } catch (e) {}
+                    }
                 } catch (e) {}
             };
 
