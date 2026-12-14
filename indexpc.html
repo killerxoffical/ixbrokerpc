@@ -10377,8 +10377,9 @@
             }
 
             #header-wallet-btn {
+                width: 40px;
                 height: 38px;
-                padding: 0 16px;
+                padding: 0 !important;
                 background: linear-gradient(135deg, #1A8A4A, var(--color-up)) !important;
                 border-radius: 8px !important;
                 color: #fff;
@@ -13088,6 +13089,11 @@
             color: #09130D !important;
             border: 1px solid rgba(106, 255, 65, 0.35) !important;
             box-shadow: 0 3px 12px rgba(56, 214, 123, 0.32) !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important;
             transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease !important;
         }
         #header-wallet-btn:hover,
@@ -13100,8 +13106,11 @@
             transform: scale(0.97);
         }
         #header-wallet-icon {
-            width: 22px;
-            height: 22px;
+            width: 22px !important;
+            height: 22px !important;
+            min-width: 22px;
+            min-height: 22px;
+            flex-shrink: 0;
             color: #052410;
             stroke: #052410;
             filter: none;
