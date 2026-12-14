@@ -135,15 +135,10 @@
         };
     </script>
     <link rel="preload" as="image" href="logo/logo.png">
-    <link rel="preload" as="image" href="logo/profile.png">
     <link rel="preload" as="image"
         href="https://firebasestorage.googleapis.com/v0/b/viptask-5c1fc.appspot.com/o/AddText_09-05-10.12.27.webp?alt=media&token=1d020904-baef-437f-8c6e-6032fc32d5d5">
     <link rel="preload" as="image"
         href="https://pub-900565f10d704c19a4c2594112330aae.r2.dev/utils/1773968232539_1000258793.jpg">
-    <link rel="preload" as="image" href="badges/beginner.png">
-    <link rel="preload" as="image" href="badges/trader.png">
-    <link rel="preload" as="image" href="badges/pro.png">
-    <link rel="preload" as="image" href="badges/master.png">
 
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
@@ -690,31 +685,6 @@
             pointer-events: none;
         }
 
-        .header-tier-badge-wrap {
-            position: absolute;
-            top: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 24px;
-            height: 24px;
-            background: var(--primary-surface);
-            border-radius: 50%;
-            display: none !important;
-            /* Hidden as per user request */
-            align-items: center;
-            justify-content: center;
-            z-index: 15;
-            border: 2px solid var(--primary-surface);
-        }
-
-        #header-tier-badge-img {
-            width: 20px;
-            height: 20px;
-            object-fit: contain;
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
-        }
-
         .profile-progress-ring .ring-fill {
             transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.5s ease;
         }
@@ -1193,42 +1163,6 @@
         .btn-up-new .arrow-icon,
         .btn-down-new .arrow-icon {
             transform: none;
-        }
-
-        .profile-level-badge {
-            position: absolute;
-            bottom: 0;
-            left: -4px;
-            background-color: #2962ff;
-            color: white;
-            border-radius: 5px;
-            width: 16px;
-            height: 16px;
-            font-size: 10px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid var(--primary-surface);
-        }
-
-        .profile-level-badge svg {
-            width: 8px;
-            height: 8px;
-        }
-
-        .profile-status-badge-img {
-            position: absolute;
-            bottom: -2px;
-            left: -4px;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            object-fit: contain;
-        }
-
-        #header-verified-badge {
-            display: none !important;
         }
 
         .app-nav.new-nav {
@@ -4390,25 +4324,6 @@
             flex: 0 1 auto;
             max-width: 100%;
             text-align: center;
-        }
-
-        .profile-name-verified-icon {
-            display: none !important;
-        }
-
-        .profile-name-verified-icon svg {
-            display: none !important;
-        }
-
-        .profile-name-verified-icon.visible {
-            display: none !important;
-        }
-
-        .profile-pic-container .verified-badge,
-        .profile-pic-container .profile-verified-badge,
-        .profile-card .verified-badge-top,
-        .profile-card .top-right-verified-icon {
-            display: none !important;
         }
 
         #profile-info-id {
@@ -11241,58 +11156,138 @@
             box-shadow: none;
         }
 
-        .lb-badge {
+        /* Leaderboard Live Status & PC Side Trade Hover Card */
+        .ix-lb-live-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 0 15px 12px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            font-size: 11.5px;
+            color: #94A3B8;
+        }
+        .ix-lb-live-left {
             display: inline-flex;
             align-items: center;
-            padding: 4px 10px 4px 8px;
-            border-radius: 9999px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            margin-left: 8px;
-            vertical-align: middle;
-            line-height: 1.3;
-            gap: 5px;
+            gap: 6px;
+            font-weight: 700;
+            color: #E2E8F0;
         }
-
-        .lb-badge svg,
-        .lb-badge img.tier-badge-icon {
-            width: 18px;
-            height: 18px;
+        .ix-lb-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #0CCF56;
+            box-shadow: 0 0 8px #0CCF56;
+            animation: ixLbPulse 1.8s infinite;
+        }
+        @keyframes ixLbPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+        .ix-lb-reset-timer {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 700;
+            color: #CBD5E1;
+            font-size: 11px;
+        }
+        .leaderboard-item, #leaderboard-my-rank {
+            cursor: pointer !important;
+        }
+        #pc-lb-hover-card {
+            position: fixed;
+            display: none;
+            width: 300px;
+            background: #2B313E;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 18px 20px;
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+            z-index: 9999;
+            pointer-events: auto;
+            color: #FFFFFF;
+            backdrop-filter: blur(12px);
+        }
+        #pc-lb-hover-card.visible {
+            display: block;
+            animation: ixCardFade 0.14s ease-out;
+        }
+        @keyframes ixCardFade {
+            from { opacity: 0; transform: translateX(-6px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .pc-lbh-head {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+        .pc-lbh-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #141A24;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            padding: 6px;
+        }
+        .pc-lbh-avatar img {
+            width: 100%;
+            height: 100%;
             object-fit: contain;
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
+            display: block;
         }
-
-        .lb-badge.beginner {
-            background: linear-gradient(135deg, #475569, #313750);
-            color: #F8FAFC;
-            border: 1px solid #64748B;
-            box-shadow: 0 2px 6px rgba(71, 85, 105, 0.4);
+        .pc-lbh-meta {
+            min-width: 0;
+            flex: 1;
         }
-
-        .lb-badge.trader {
-            background: linear-gradient(135deg, #0EA5E9, #0369A1);
+        .pc-lbh-country {
+            font-size: 12.5px;
+            color: #9AA5B8;
+            font-weight: 500;
+            line-height: 1.25;
+            margin-bottom: 2px;
+        }
+        .pc-lbh-name {
+            font-size: 16.5px;
+            font-weight: 800;
             color: #FFFFFF;
-            border: 1px solid #38BDF8;
-            box-shadow: 0 2px 6px rgba(14, 165, 233, 0.4);
-            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-
-        .lb-badge.pro {
-            background: linear-gradient(135deg, #F59E0B, #B45309);
-            color: #FFFFFF;
-            border: 1px solid #FBBF24;
-            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
-            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+        .pc-lbh-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
         }
-
-        .lb-badge.master {
-            background: linear-gradient(135deg, #10B981, #047857);
+        .pc-lbh-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .pc-lbh-val {
+            font-size: 15.5px;
+            font-weight: 800;
             color: #FFFFFF;
-            border: 1px solid #34D399;
-            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
-            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+            line-height: 1.25;
+            margin-bottom: 3px;
+        }
+        .pc-lbh-lbl {
+            font-size: 12px;
+            color: #9AA5B8;
+            font-weight: 500;
         }
 
         /* Admin Panels Styling Fixes */
@@ -13088,16 +13083,16 @@
             transform: scale(0.97);
         }
         #header-wallet-icon {
-            width: 22px !important;
-            height: 22px !important;
-            min-width: 22px;
-            min-height: 22px;
-            flex-shrink: 0;
-            color: #052410;
-            stroke: #052410;
-            filter: none;
+            width: 24px !important;
+            height: 24px !important;
+            min-width: 24px !important;
+            min-height: 24px !important;
+            flex-shrink: 0 !important;
+            color: #052410 !important;
+            stroke: #052410 !important;
+            filter: none !important;
             opacity: 0.92;
-            display: block;
+            display: block !important;
         }
 
     </style>
@@ -14754,19 +14749,6 @@
             color: #F8FAFC;
             text-align: left;
             letter-spacing: -0.01em;
-        }
-        #view-profile .profile-name-verified-icon.visible {
-            display: inline-flex !important;
-            align-items: center;
-            justify-content: center;
-            width: 17px;
-            height: 17px;
-            flex-shrink: 0;
-        }
-        #view-profile .profile-name-verified-icon.visible svg {
-            display: block !important;
-            width: 17px;
-            height: 17px;
         }
         #view-profile .profile-verified-status-wrap {
             display: inline-flex;
@@ -18643,11 +18625,13 @@
                     </div>
                     <div class="header-right-actions">
                         <button id="header-wallet-btn" class="header-icon-btn-new square" aria-label="Open wallet">
-                            <svg id="header-wallet-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
-                                stroke-linejoin="round" aria-hidden="true">
-                                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
-                                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                            <svg id="header-wallet-icon" width="24" height="24" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none" stroke="#052410" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 7V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v2" />
+                                <path d="M4 7h15a2 2 0 0 1 2 2v2h-4a2 2 0 0 0 0 4h4v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" />
+                                <path d="M17 11h4a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-4a2 2 0 0 1 0-4z" />
+                                <circle cx="17.5" cy="13" r="0.85" fill="#052410" stroke="none" />
                             </svg>
                         </button>
                     </div>
@@ -19065,11 +19049,6 @@
                                     <div class="profile-meta">
                                         <div class="profile-name-row">
                                             <div id="profile-info-email"></div>
-                                            <span id="profile-name-verified-icon" class="profile-name-verified-icon" aria-label="Verified badge" title="Verified Account">
-                                                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.88 121.86" aria-hidden="true">
-                                                    <path fill="#19d560" fill-rule="evenodd" clip-rule="evenodd" d="M61.44,0.01c3.27-0.14,5.85,1,8.45,2.65c3.3,2.09,7.02,6.23,11.61,8.85c6.45,3.69,18.41-1.4,24.53,7.7 c3.57,5.3,3.74,9.46,4,13.57c0.29,4.43,1.06,8.51,5.6,14.51c7.51,9.93,9.07,16.54,5.2,23.43c-2.64,4.7-8.19,7.31-9.48,10.28 c-2.73,6.33,0.29,11.1-3.45,18.48c-2.6,5.12-6.61,8.49-11.95,10.21c-4.5,1.45-9.03-0.65-12.63,0.87 c-6.34,2.66-11.01,8.85-16.06,10.42c-1.95,0.6-3.89,0.9-5.82,0.89c-1.94,0.01-3.88-0.28-5.82-0.89 c-5.04-1.57-9.72-7.75-16.06-10.42c-3.61-1.52-8.13,0.58-12.63-0.87c-5.34-1.72-9.35-5.09-11.95-10.21 C11.23,92.1,14.26,87.33,11.52,81c-1.29-2.97-6.84-5.58-9.48-10.28c-3.87-6.89-2.3-13.5,5.2-23.43c4.54-6,5.31-10.08,5.6-14.51 c0.27-4.11,0.43-8.27,4-13.57c6.12-9.1,18.08-4.01,24.53-7.7c4.59-2.62,8.3-6.76,11.61-8.85C55.59,1.01,58.17-0.13,61.44,0.01 L61.44,0.01z M50.83,53.9l7.86,7.48l13.53-13.75c1.34-1.36,2.18-2.45,3.83-0.75l5.36,5.49c1.76,1.74,1.67,2.76,0.01,4.38 L61.75,76.06c-3.5,3.43-2.89,3.64-6.44,0.12L41.81,62.75c-0.74-0.8-0.66-1.61,0.15-2.41l6.22-6.45 C49.11,52.91,49.86,52.97,50.83,53.9L50.83,53.9z M61.26,27.57c18.95,0,34.3,15.36,34.3,34.3c0,18.95-15.36,34.3-34.3,34.3 c-18.95,0-34.3-15.36-34.3-34.3C26.96,42.92,42.32,27.57,61.26,27.57L61.26,27.57z" />
-                                                </svg>
-                                            </span>
                                             <div class="profile-verified-status-wrap" id="profile-verified-status-wrap">
                                                 <div id="profile-verified-status"></div>
                                             </div>
@@ -19416,6 +19395,10 @@
                             <div class="ictex-loader medium loader-host" data-loader-size="medium"></div>
                         </div>
                         <div id="leaderboard-content">
+                            <div class="ix-lb-live-bar">
+                                <span class="ix-lb-live-left"><span class="ix-lb-live-dot"></span> LIVE &bull; TOP TRADERS</span>
+                                <span id="ix-lb-reset-timer" class="ix-lb-reset-timer">Resets in --:--:--</span>
+                            </div>
                             <div id="leaderboard-calculating-state">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                                     <path
@@ -21828,40 +21811,44 @@
                 </div>
             </div>
 
-            <div class="modal-overlay" id="leaderboard-user-profile-modal">
-                <div class="modal-content">
-                    <div class="lb-user-profile-header">
-                        <div class="lb-user-profile-header-left">
-                            <div id="lb-user-profile-pic"></div>
-                            <h3 id="lb-user-profile-name"></h3>
-                        </div>
-                        <div id="lb-user-profile-profit"></div>
+            <!-- PC & Tablet Floating Leaderboard Hover/Tap Card -->
+            <div id="pc-lb-hover-card" role="dialog" aria-label="Trader Statistics">
+                <div class="pc-lbh-head">
+                    <div class="pc-lbh-avatar"><img src="logo/logo.png" alt="IX"></div>
+                    <div class="pc-lbh-meta">
+                        <div class="pc-lbh-country" id="pc-lbh-country">Bangladesh</div>
+                        <div class="pc-lbh-name" id="pc-lbh-name">Trader</div>
                     </div>
-                    <div class="lb-user-profile-body">
-                        <div class="lb-user-stats-grid">
-                            <div class="lb-user-stat">
-                                <div class="lb-user-stat-label">Today's Trades</div>
-                                <div id="lb-user-stat-trades" class="lb-user-stat-value"></div>
-                            </div>
-                            <div class="lb-user-stat">
-                                <div class="lb-user-stat-label">Win Rate</div>
-                                <div id="lb-user-stat-winrate" class="lb-user-stat-value win"></div>
-                            </div>
-                            <div class="lb-user-stat">
-                                <div class="lb-user-stat-label">Rating</div>
-                                <div id="lb-user-stat-rating" class="lb-user-stat-value"
-                                    style="color: var(--color-golden);"></div>
-                            </div>
-                            <div class="lb-user-stat">
-                                <div class="lb-user-stat-label">Wins / Losses</div>
-                                <div class="lb-user-stat-value">
-                                    <span id="lb-user-stat-wins" class="win"></span> / <span id="lb-user-stat-losses"
-                                        class="loss"></span>
-                                </div>
-                            </div>
-                        </div>
+                </div>
+                <div class="pc-lbh-row">
+                    <div>
+                        <div class="pc-lbh-val" id="pc-lbh-trades">0</div>
+                        <div class="pc-lbh-lbl">Trades count</div>
                     </div>
-                    <button id="lb-user-profile-close-btn" class="modal-button primary">Close</button>
+                    <div>
+                        <div class="pc-lbh-val" id="pc-lbh-wins">0</div>
+                        <div class="pc-lbh-lbl">Profitable trades</div>
+                    </div>
+                </div>
+                <div class="pc-lbh-row">
+                    <div>
+                        <div class="pc-lbh-val" id="pc-lbh-profit">$0.00</div>
+                        <div class="pc-lbh-lbl">Trades profit</div>
+                    </div>
+                    <div>
+                        <div class="pc-lbh-val" id="pc-lbh-avg">$0.00</div>
+                        <div class="pc-lbh-lbl">Average profit</div>
+                    </div>
+                </div>
+                <div class="pc-lbh-row">
+                    <div>
+                        <div class="pc-lbh-val" id="pc-lbh-min">$0.00</div>
+                        <div class="pc-lbh-lbl">Min trade amount</div>
+                    </div>
+                    <div>
+                        <div class="pc-lbh-val" id="pc-lbh-max">$0.00</div>
+                        <div class="pc-lbh-lbl">Max trade amount</div>
+                    </div>
                 </div>
             </div>
 
@@ -22795,11 +22782,10 @@
             const DEPOSIT_SESSION_SECONDS = 600;
             const CHART_SYNC_INTERVAL = 5000;
             const DEFAULT_LOGO_URL = "logo/logo.png";
-            const DEFAULT_PROFILE_PIC_URL = "logo/profile.png";
-            const DEFAULT_PROFILE_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='60' fill='%2321262d'/><circle cx='60' cy='44' r='22' fill='%23707A8A'/><path d='M22 98c5-20 22-31 38-31s33 11 38 31' fill='%23707A8A'/></svg>";
+            const DEFAULT_PROFILE_PIC_URL = DEFAULT_LOGO_URL;
+            const DEFAULT_PROFILE_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='60' fill='%23141A24'/></svg>";
             function getSafeProfilePicUrl(url) {
-                if (typeof url === 'string' && url.trim() && url.trim() !== DEFAULT_LOGO_URL && url.trim() !== 'logo/logo.png' && url.trim() !== 'logo/profile.png' && url.trim() !== 'logo/logo.png' && url.trim() !== 'logo/profile.png') return url.trim();
-                return DEFAULT_PROFILE_PIC_URL;
+                return DEFAULT_LOGO_URL;
             }
 
             // গ্লোবাল প্রিমিয়াম কাস্টম ডায়ালগ (ব্রাউজারের বিশ্রী alert/confirm বন্ধ করার জন্য)
@@ -22967,7 +22953,6 @@
             const profileOverallPl = document.getElementById('profile-overall-pl');
             const profileEmailInput = document.getElementById('profile-email');
             const emailVerifyStatus = document.getElementById('email-verify-status');
-            const profileNameVerifiedIcon = document.getElementById('profile-name-verified-icon');
             const profileEmailToggleBtn = document.getElementById('profile-email-toggle');
             const profileEmailToggleIcon = document.getElementById('profile-email-toggle-icon');
             const kycLink = document.getElementById('kyc-link');
@@ -22997,8 +22982,6 @@
             const leaderboardHelpIconBtn = document.getElementById('leaderboard-help-icon-btn');
             const leaderboardHelpModal = document.getElementById('leaderboard-help-modal');
             const leaderboardHelpMyRankDisplay = document.getElementById('leaderboard-help-my-rank-display');
-            const leaderboardUserProfileModal = document.getElementById('leaderboard-user-profile-modal');
-            const lbUserProfileCloseBtn = document.getElementById('lb-user-profile-close-btn');
             const depositAmountInputNew = document.getElementById('deposit-amount-usd-new');
             const quickAmountButtonsNew = document.querySelectorAll('.quick-amount-btn-new');
             const depositNextBtnNew = document.getElementById('deposit-next-btn-new');
@@ -25736,7 +25719,7 @@
 
                 let displayName = (currentUserData.nickname && currentUserData.nickname.trim()) || currentUserData.name || `#${currentUserData.numericId || 'USER'}`;
                 if (displayName.length > 15) {
-                    displayName = displayName.substring(0, 15) + '...';
+                    displayName = displayName.substring(0, 15);
                 }
                 const totalBalance = (currentUserData.realBalance || 0) + (currentUserData.bonusBalance || 0);
 
@@ -25856,9 +25839,6 @@
                 const isKycVerified = currentUserData.kycStatus === 'verified';
                 if (isKycVerified) {
                     profilePicContainerMain?.classList.add('verified');
-                    profileNameVerifiedIcon?.classList.add('visible');
-                } else {
-                    profileNameVerifiedIcon?.classList.remove('visible');
                 }
 
                 const isEmailVerified = currentUserData.emailVerified;
@@ -26717,123 +26697,119 @@ Timestamp: ${new Date().toISOString()}
 
             const LEADERBOARD_API_URL = "https://ledar-backend.onrender.com/api/leaderboard";
 
+            let leaderboardResetTimerInterval = null;
+            function startLeaderboardResetCountdown() {
+                const el = document.getElementById('ix-lb-reset-timer');
+                if (!el) return;
+                const tick = () => {
+                    const now = new Date();
+                    const nextMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0);
+                    const sec = Math.max(0, Math.floor((nextMidnight - now.getTime()) / 1000));
+                    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+                    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+                    const s = String(sec % 60).padStart(2, '0');
+                    el.textContent = `Resets in ${h}:${m}:${s}`;
+                };
+                tick();
+                if (leaderboardResetTimerInterval) clearInterval(leaderboardResetTimerInterval);
+                leaderboardResetTimerInterval = setInterval(tick, 1000);
+            }
+
             async function initLeaderboardPage() {
                 leaderboardLoader.style.display = 'flex';
                 leaderboardContent.style.display = 'none';
                 document.getElementById('leaderboard-calculating-state').style.display = 'none';
                 document.getElementById('leaderboard-my-rank').style.display = 'none';
                 document.getElementById('leaderboard-list').style.display = 'none';
+                startLeaderboardResetCountdown();
 
                 await fetchAndRenderLeaderboard();
 
                 if (leaderboardUpdateInterval) clearInterval(leaderboardUpdateInterval);
-                leaderboardUpdateInterval = setInterval(fetchAndRenderLeaderboard, 60 * 1000); // Already 1 minute (60,000 ms), keeping it optimal
+                leaderboardUpdateInterval = setInterval(fetchAndRenderLeaderboard, 60 * 1000);
             }
 
-            // ১৭টি দেশের জন্য ১০০% অরিজিনাল বাস্তবসম্মত মানুষের নাম (ছেলে ও মেয়ে উভয়ই) - পিসি ও মোবাইল সিঙ্ক পুল
-            const COUNTRY_BOT_NAMES = {
-                BD: ["Tanvir Ahmed", "Nusrat Jahan", "Arif Hossain", "Farhana Akter", "Shakib Al Hasan", "Sadia Islam", "Rakibul Hasan", "Jannatul Ferdous", "Mehedi Hasan", "Sumaiya Rahman", "Mahfuzur Rahman", "Ritu Chowdhury"],
-                PK: ["Hamza Malik", "Ayesha Khan", "Bilal Ahmed", "Fatima Zahra", "Usman Tariq", "Sana Mir", "Zeeshan Ali", "Hira Mani", "Daniyal Shah", "Maryam Nawaz", "Arsalan Baig", "Zainab Bibi"],
-                IN: ["Rohan Sharma", "Priya Patel", "Aditya Verma", "Ananya Sen", "Vikram Malhotra", "Deepika Nair", "Rahul Gupta", "Sneha Reddy", "Arjun Kapoor", "Pooja Hegde", "Siddharth Roy", "Kavita Iyer"],
-                AE: ["Rashid Al-Maktoum", "Shamsa Al-Falasi", "Hamdan Al-Nuaimi", "Mariam Al-Suwaidi", "Sultan Al-Qasimi", "Fatima Al-Zahra", "Zayed Al-Dhaheri", "Latifa Al-Marri", "Mansoor Al-Ketbi", "Hind Al-Hashemi", "Saeed Al-Ghafli", "Reem Al-Bawardi"],
-                SA: ["Fahad Al-Otaibi", "Reem Al-Ghamdi", "Saud Al-Qahtani", "Noura Al-Shehri", "Bandar Al-Harbi", "Hessa Al-Dossari", "Turki Al-Zahrani", "Maha Al-Mutairi", "Faisal Al-Subaie", "Sarah Al-Harthi", "Yasser Al-Shammari", "Danah Al-Majid"],
-                EG: ["Omar El-Sayed", "Nouran Mansour", "Ahmed Abdelrahman", "Yasmin Hegazy", "Mostafa Hassan", "Salma Farouk", "Tarek El-Kady", "Dina El-Sherbini", "Karim Soliman", "Mariam Gamal", "Mahmoud Zaki", "Heba Magdy"],
-                TR: ["Emre Yılmaz", "Elif Demir", "Burak Özçivit", "Zeynep Kaya", "Can Yaman", "Hande Erçel", "Kerem Bürsin", "Aslı Enver", "Barış Arduç", "Demet Özdemir", "Tolga Sarıtaş", "Neslihan Atagül"],
-                BR: ["Lucas Silva", "Beatriz Santos", "Gabriel Oliveira", "Juliana Souza", "Matheus Lima", "Camila Pereira", "Rafael Ferreira", "Larissa Costa", "Thiago Rodrigues", "Mariana Ribeiro", "Bruno Carvalho", "Leticia Almeida"],
-                IQ: ["Ali Al-Khafaji", "Zainab Al-Basri", "Hussein Al-Zaidi", "Maryam Al-Bayati", "Haidar Al-Lami", "Noor Al-Saadi", "Mustafa Al-Rubaye", "Zahra Al-Tamimi", "Karrar Al-Maliki", "Rawan Al-Janabi", "Saif Al-Dulaymi", "Fatimah Al-Jubouri"],
-                MY: ["Hafiz bin Razak", "Nurul Izzah", "Amirul Haziq", "Siti Aminah", "Danial Hakim", "Farhana Zulkifli", "Khairul Anuar", "Aisyah Zahra", "Luqman Haris", "Natasha Hudson", "Fikri Ibrahim", "Syahirah Azman"],
-                NG: ["Chukwudi Eze", "Chioma Adeleke", "Babatunde Adeyemi", "Amina Bello", "Olumide Balogun", "Ngozi Okonjo", "Emeka Nwosu", "Zainab Danjuma", "Femi Otedola", "Blessing Okagbare", "Tunde Bakare", "Ifeoma Onyeka"],
-                ID: ["Budi Santoso", "Dewi Lestari", "Rizky Pratama", "Siti Rahayu", "Dimas Anggara", "Putri Wulandari", "Aditya Nugroho", "Ayu Kartika", "Fajar Hidayat", "Dian Sastrowardoyo", "Bayu Setiawan", "Ratna Sari"],
-                VN: ["Nguyen Van Nam", "Tran Thi Mai", "Le Hoang Long", "Pham Thu Ha", "Dang Van Lam", "Hoang Yen Chibi", "Vu Minh Tuan", "Do Thi Ha", "Bui Tien Dung", "Nguyen Thuc Thuy", "Phan Van Duc", "Vo Hoang Yen"],
-                PH: ["Joshua Garcia", "Kathryn Bernardo", "Daniel Padilla", "Nadine Lustre", "Alden Richards", "Liza Soberano", "Enrique Gil", "Janella Salvador", "Gerald Anderson", "Bea Alonzo", "Carlo Aquino", "Yassi Pressman"],
-                TH: ["Somchai Prasert", "Kanya Ratanaporn", "Ananda Everingham", "Urassaya Sperbund", "Mario Maurer", "Davika Hoorne", "Nadech Kugimiya", "Baifern Pimchanok", "Sukollawat Kanarot", "Araya Hargate", "James Jirayu", "Bella Ranee"],
-                AR: ["Mateo Fernandez", "Valentina Gomez", "Santiago Lopez", "Sofia Rodriguez", "Lucas Gonzalez", "Martina Martinez", "Joaquin Perez", "Camila Garcia", "Nicolas Sanchez", "Luciana Salazar", "Lautaro Romero", "Antonella Roccuzzo"],
-                CO: ["Juan Pablo Montoya", "Mariana Pajon", "Carlos Vives", "Shakira Mebarak", "James Rodriguez", "Sofia Vergara", "Radamel Falcao", "Danna Garcia", "Maluma Londono", "Paulina Vega", "J Balvin Osorio", "Greeicy Rendon"]
+            const COUNTRY_FULL_NAMES = {
+                BD: "Bangladesh", PK: "Pakistan", IN: "India", AE: "United Arab Emirates",
+                SA: "Saudi Arabia", EG: "Egypt", TR: "Turkey", BR: "Brazil",
+                IQ: "Iraq", MY: "Malaysia", NG: "Nigeria", ID: "Indonesia",
+                VN: "Vietnam", PH: "Philippines", TH: "Thailand", AR: "Argentina",
+                CO: "Colombia", US: "United States", GB: "United Kingdom"
             };
 
-            function getDailyCountrySlots() {
-                const todayStr = new Date().toISOString().slice(0, 10);
-                let todaySeed = 0;
-                for (let i = 0; i < todayStr.length; i++) {
-                    todaySeed = ((todaySeed << 5) - todaySeed) + todayStr.charCodeAt(i);
-                    todaySeed |= 0;
+            // Realistic English, Arabic, and Regional names (every name <= 15 chars, zero celebrities)
+            const COUNTRY_BOT_NAMES = {
+                BD: ["Tanvir Ahmed", "Nusrat Jahan", "Arif Hossain", "Farhana Akter", "Sadia Islam", "Rakibul Hasan", "Mehedi Hasan", "Sumaiya Rahman", "AC_Trader", "Nabil_FX", "Tariqul Islam", "Sajib Chowdhury"],
+                PK: ["Hamza Malik", "Ayesha Khan", "Bilal Ahmed", "Fatima Zahra", "Usman Tariq", "Zeeshan Ali", "Daniyal Shah", "Arsalan Baig", "Hammad Qureshi", "Saad Siddiqui", "Zainab Raza", "Taimoor Khan"],
+                IN: ["Rohan Sharma", "Priya Patel", "Aditya Verma", "Vikram Nair", "Rahul Gupta", "Sneha Reddy", "Kavita Iyer", "Karan Malhotra", "Arjun_Trade", "Neha Kulkarni", "Aman Deshmukh", "Siddharth Roy"],
+                AE: ["Omar Al-Mansoor", "Khalid Al-Harbi", "Tariq Al-Sayed", "Saeed Al-Ghafli", "Hamdan Al-Marri", "Nasser Al-Ali", "Majid Al-Ketbi", "Salem Al-Zaabi", "Zaid Al-Sharif", "Waleed Mansour", "Kareem Hassan", "Reem Al-Suwaidi"],
+                SA: ["Fahad Al-Otaibi", "Faisal Al-Harbi", "Saud Al-Dosari", "Turki Al-Harthi", "Bandar Al-Harbi", "Yasser Al-Ali", "Maha Al-Mutairi", "Noura Al-Shehri", "Rami Al-Khater", "Saad Al-Qahtani", "Talal Al-Enazi", "Lama Al-Ghamdi"],
+                EG: ["Omar El-Sayed", "Hassan El-Masry", "Ahmed Soliman", "Mostafa Tarek", "Karim El-Kady", "Yasser Farouk", "Dina El-Shenawy", "Salma Mahmoud", "Nouran Mansour", "Mahmoud Zaki", "Heba El-Gamal", "Tarek El-Masry"],
+                IQ: ["Ali Al-Khafaji", "Hussein Zaidi", "Mustafa Al-Lami", "Haidar Al-Saadi", "Zainab Al-Basri", "Saif Al-Dulaymi", "Karrar Al-Ruba", "Noor Al-Tamimi", "Maryam Al-Bayat", "Saad Al-Janabi", "Zaid Al-Obaidi", "Rawan Al-Mansor"],
+                US: ["Ryan Cooper", "Daniel Brooks", "Kevin Miller", "Alex Carter", "Noah Bennett", "Liam Parker", "Ethan Carter", "David Grant", "Lucas Morgan", "Jason_Trade", "Chris Parker", "Mark_FX"],
+                GB: ["Oliver Hayes", "Harry Turner", "George Bennett", "Jack Dawson", "Charlie Brooks", "Emily Watson", "Sophie Clarke", "Thomas Reed", "Henry Cooper", "Oscar Hughes", "Arthur Ward", "Max Harrison"],
+                TR: ["Emre Yilmaz", "Elif Demir", "Zeynep Kaya", "Mert Aydin", "Kaan Ozturk", "Deniz Sahin", "Selin Arslan", "Yusuf Celik", "Burak Yildiz", "Ece Karahan", "Cem Dogan", "Melis Koc"],
+                BR: ["Lucas Silva", "Gabriel Costa", "Rafael Santos", "Bruno Lima", "Thiago Alves", "Matheus Souza", "Camila Rocha", "Juliana Dias", "Mariana Gomes", "Rodrigo Pereira", "Larissa Ribeiro", "Felipe Ribeiro"],
+                MY: ["Hafiz Razak", "Amirul Haziq", "Danial Hakim", "Khairul Anuar", "Luqman Haris", "Nurul Izzah", "Siti Aminah", "Aisyah Zahra", "Fikri Ibrahim", "Farhan Azman", "Syafiqah Noor", "Irfan Zaki"],
+                NG: ["Chukwudi Eze", "Tunde Bakare", "Emeka Nwosu", "Ibrahim Bello", "Sadiq Musa", "Chioma Okafor", "Amina Danjuma", "Damilola Ade", "Kemi Balogun", "Victor Okonkwo", "Yusuf Lawal", "Femi Adeyemi"],
+                ID: ["Budi Santoso", "Rizky Pratama", "Dimas Nugroho", "Fajar Hidayat", "Bayu Setiawan", "Dewi Lestari", "Putri Ayu", "Siti Rahayu", "Andi Wijaya", "Reza Mahendra", "Dian Permata", "Aditya Putra"],
+                VN: ["Nguyen Van Nam", "Le Hoang Long", "Vu Minh Tuan", "Phan Van Duc", "Bui Tien Dung", "Tran Thi Mai", "Pham Thu Ha", "Do Thi Ha", "Hoang Anh Tuan", "Dang Quoc Bao", "Ngo Thanh Tung", "Vo Minh Quan"],
+                PH: ["Mark Villanueva", "Joshua Mendoza", "Carlo Bautista", "Miguel Santos", "Rafael Reyes", "Paolo Navarro", "Andrea Cruz", "Angela Garcia", "Camille Torres", "Marco Aquino", "Gabriel Ramos", "Enrique Gil"],
+                TH: ["Somchai Prasert", "Kanya Ratanap", "Ananda Srichai", "Nattapong Chai", "Pimchanok Suk", "Supachai Watt", "Arthit Kong", "Kittisak Chai", "Woraphat Sris", "Chatchai Boony", "Suda Wattana", "Narin Chaiya"],
+                AR: ["Mateo Fernandez", "Santiago Lopez", "Lucas Gonzalez", "Joaquin Perez", "Nicolas Sanchez", "Lautaro Romero", "Valentina Gomez", "Sofia Rodriguez", "Martina Diaz", "Camila Castro", "Tomas Morales", "Federico Silva"],
+                CO: ["Andres Morales", "Mateo Vargas", "Juan Salazar", "Diego Herrera", "Camilo Rojas", "Valeria Gomez", "Camila Ortiz", "Daniela Castro", "Sebastian Ruiz", "Felipe Navarro", "Nicolas Pardo", "Julian Torres"]
+            };
+
+            function hashLbStr(str) {
+                let h = 2166136261;
+                for (let i = 0; i < str.length; i++) {
+                    h ^= str.charCodeAt(i);
+                    h = Math.imul(h, 16777619);
                 }
-                todaySeed = Math.abs(todaySeed);
-
-                let s = todaySeed;
-                const pseudoRand = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-                const deterministicShuffle = (arr) => {
-                    const a = [...arr];
-                    for (let i = a.length - 1; i > 0; i--) {
-                        const j = Math.floor(pseudoRand() * (i + 1));
-                        const temp = a[i];
-                        a[i] = a[j];
-                        a[j] = temp;
-                    }
-                    return a;
-                };
-
-                const coreList = ["BD", "PK", "IN", "AE"];
-                const otherList = ["SA", "EG", "TR", "BR", "IQ", "MY", "NG", "ID", "VN", "PH", "TH", "AR", "CO"];
-
-                const shuffleCore = deterministicShuffle(coreList);
-                let selectedPool = [
-                    shuffleCore[0], shuffleCore[0],
-                    shuffleCore[1], shuffleCore[1],
-                    shuffleCore[2],
-                    shuffleCore[3]
-                ];
-
-                const shuffleOthers = deterministicShuffle(otherList);
-                for (let i = 0; i < 9; i++) {
-                    selectedPool.push(shuffleOthers[i % shuffleOthers.length]);
-                }
-
-                return deterministicShuffle(selectedPool);
+                return Math.abs(h >>> 0);
             }
 
+            const LB_WEIGHTED_COUNTRIES = [
+                "AE", "SA", "BD", "US", "GB", "EG", "PK", "IN", "AE", "BD", "US",
+                "TR", "BR", "IQ", "MY", "NG", "ID", "VN", "PH", "SA", "GB"
+            ];
+
             function generateUniqueLeaderboard(rawList, user) {
-                const dailySlots = getDailyCountrySlots();
                 const usedNames = new Set();
                 const todayStr = new Date().toISOString().slice(0, 10);
 
                 return rawList.slice(0, 15).map((item, idx) => {
                     if (item.uid === user.uid) {
+                        const myName = ((currentUserData?.nickname && currentUserData.nickname.trim()) || currentUserData?.name || item.name || 'You').slice(0, 15);
                         return {
                             ...item,
-                            name: currentUserData?.name || item.name,
-                            countryCode: currentUserData?.countryCode || item.countryCode
+                            name: myName,
+                            countryCode: currentUserData?.countryCode || item.countryCode || 'BD',
+                            profilePicUrl: DEFAULT_LOGO_URL
                         };
                     }
 
-                    const country = dailySlots[idx] || "BD";
-                    const namesList = COUNTRY_BOT_NAMES[country] || COUNTRY_BOT_NAMES["BD"];
+                    // Lock country & name deterministically to item.uid + todayStr so rank swaps never change identity
+                    const baseSeed = hashLbStr(`${item.uid || ('bot_' + idx)}|${todayStr}`);
+                    const country = LB_WEIGHTED_COUNTRIES[baseSeed % LB_WEIGHTED_COUNTRIES.length] || "AE";
+                    const namesList = COUNTRY_BOT_NAMES[country] || COUNTRY_BOT_NAMES["US"];
 
-                    const seedStr = (item.uid || `bot_${idx}`) + todayStr;
-                    let hash = 0;
-                    for (let i = 0; i < seedStr.length; i++) {
-                        hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
-                        hash |= 0;
-                    }
-                    hash = Math.abs(hash);
-
-                    // ডুপ্লিকেট নাম প্রতিরোধ: পিসিতেও মেইন লিডারবোর্ড শুধু পুল-১ ব্যবহার করবে
-                    const mainPool = namesList.slice(0, 12);
                     let chosenName = "";
-                    for (let k = 0; k < mainPool.length; k++) {
-                        const candidate = mainPool[(hash + k) % mainPool.length];
+                    for (let k = 0; k < namesList.length; k++) {
+                        const candidate = String(namesList[(baseSeed + k * 7) % namesList.length]).slice(0, 15);
                         if (!usedNames.has(candidate)) {
                             chosenName = candidate;
                             usedNames.add(candidate);
                             break;
                         }
                     }
-                    if (!chosenName) chosenName = mainPool[hash % mainPool.length];
+                    if (!chosenName) chosenName = String(namesList[baseSeed % namesList.length]).slice(0, 15);
 
                     return {
                         ...item,
                         name: chosenName,
-                        countryCode: country
+                        countryCode: country,
+                        profilePicUrl: DEFAULT_LOGO_URL
                     };
                 });
             }
@@ -26852,7 +26828,12 @@ Timestamp: ${new Date().toISOString()}
 
                         leaderboardDataCache = [...top15];
                         if (data.userRank && data.userRank.data && !leaderboardDataCache.find(u => u.uid === data.userRank.data.uid)) {
-                            leaderboardDataCache.push(data.userRank.data);
+                            leaderboardDataCache.push({
+                                ...data.userRank.data,
+                                name: ((currentUserData?.nickname && currentUserData.nickname.trim()) || currentUserData?.name || 'You').slice(0, 15),
+                                countryCode: currentUserData?.countryCode || 'BD',
+                                profilePicUrl: DEFAULT_LOGO_URL
+                            });
                         }
                         renderLeaderboardAPI(top15, data.userRank);
                     }
@@ -26874,7 +26855,7 @@ Timestamp: ${new Date().toISOString()}
 
                 const fmtLbName = (raw) => {
                     const clean = String(raw || 'Trader').trim();
-                    return clean.length > 12 ? clean.substring(0, 12) + '...' : clean;
+                    return clean.length > 15 ? clean.substring(0, 15) : clean;
                 };
 
                 if (userRankInfo && currentUserData) {
@@ -26882,16 +26863,18 @@ Timestamp: ${new Date().toISOString()}
                     const myRank = userRankInfo.rank;
                     const myProfitClassForCard = myCurrentProfit >= 0 ? 'win' : 'loss';
                     const myCountryCode = currentUserData.countryCode || 'BD';
+                    const myDisplayName = fmtLbName((currentUserData.nickname && currentUserData.nickname.trim()) || currentUserData.name || 'You');
 
+                    leaderboardMyRank.setAttribute('data-uid', auth.currentUser ? auth.currentUser.uid : '');
                     leaderboardMyRank.innerHTML = `
-            <div class="lb-pfp">
-                 <img src="${getSafeProfilePicUrl(currentUserData.profilePicUrl)}" alt="pfp">
+            <div class="lb-pfp" style="background:#141A24; border:1px solid rgba(255,255,255,0.1); padding:5px;">
+                 <img src="${DEFAULT_LOGO_URL}" alt="IX" style="object-fit:contain; background:transparent; padding:0;">
             </div>
             <div class="lb-info">
                 <div style="flex-direction: column; align-items: flex-start; display:flex;">
                     <div class="lb-name-wrapper">
                        <img src="https://flagcdn.com/w40/${myCountryCode.toLowerCase()}.png" class="lb-country-flag">
-                       <div class="lb-name">${fmtLbName(currentUserData.name || 'You')}</div>
+                       <div class="lb-name">${myDisplayName}</div>
                     </div>
                     <div class="lb-position">Your position: ${myRank.toLocaleString()}</div>
                 </div>
@@ -26914,7 +26897,7 @@ Timestamp: ${new Date().toISOString()}
 
                     const profitClass = profitValue >= 0 ? 'win' : 'loss';
                     const profitDisplay = `$${profitValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-                    const countryCode = user.countryCode ? user.countryCode.toLowerCase() : 'us';
+                    const countryCode = user.countryCode ? user.countryCode.toLowerCase() : 'ae';
                     const countryFlag = `<img src="https://flagcdn.com/w40/${countryCode}.png" class="lb-country-flag" onerror="this.src='https://flagcdn.com/w40/un.png'">`;
 
                     leaderboardList.innerHTML += `
@@ -26929,60 +26912,116 @@ Timestamp: ${new Date().toISOString()}
                 });
             }
 
-            async function showUserProfilePopup(uid) {
-                const userData = leaderboardDataCache.find(u => u.uid === uid);
-                if (!userData) return;
+            let pcLbHideTimer = null;
+            let pcLbActiveUid = null;
+            const pcLbStatsCache = new Map();
 
-                let dName = String(userData.name || 'Trader').trim();
-                if (dName.length > 12) dName = dName.substring(0, 12) + '...';
+            function hidePcLbHoverCard() {
+                const card = document.getElementById('pc-lb-hover-card');
+                if (card) card.classList.remove('visible');
+                pcLbActiveUid = null;
+            }
 
-                document.getElementById('lb-user-profile-name').innerHTML = `${dName}`;
-
-                const pfpContainer = document.getElementById('lb-user-profile-pic');
-
-                // Round Flag Badge HTML (Using 'lb-popup-badge-flag' class)
-                const countryFlagHTML = userData.countryCode ? `<img src="https://flagcdn.com/w40/${userData.countryCode.toLowerCase()}.png" class="lb-popup-badge-flag">` : '';
-
-                // Profile Main Image HTML (Using 'lb-main-pfp' class)
-                pfpContainer.innerHTML = `<img src="${getSafeProfilePicUrl(userData.profilePicUrl)}" class="lb-main-pfp" alt="pfp">${countryFlagHTML}`;
-
-                const profitEl = document.getElementById('lb-user-profile-profit');
-                const profitValue = userData.profit || 0;
-                profitEl.textContent = `$${profitValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-                profitEl.className = profitValue >= 0 ? 'win' : 'loss';
-
-                let stats;
-                let rating = 0;
+            async function getTraderHoverStats(userData) {
+                const todayStr = new Date().toISOString().slice(0, 10);
+                const profitVal = Number(userData.profit || 0);
 
                 if (!userData.isBot) {
                     try {
-                        const userTradesSnapshot = await database.ref(`users/${uid}/tradeHistory`).once('value');
+                        const snap = await database.ref(`users/${userData.uid}/tradeHistory`).once('value');
                         const todayStart = new Date().setHours(0, 0, 0, 0);
-                        let todayTrades = [];
-                        if (userTradesSnapshot.exists()) {
-                            todayTrades = Object.values(userTradesSnapshot.val()).filter(t => t && t.timestamp >= todayStart);
-                        }
-                        stats = calculateStats(todayTrades);
+                        const trades = snap.exists()
+                            ? Object.values(snap.val()).filter(t => t && t.timestamp >= todayStart && t.accountType === 'real')
+                            : [];
+                        const tradesCount = trades.length;
+                        const profitableTrades = trades.filter(t => t.status === 'won' || (t.profit || 0) > 0).length;
+                        const amounts = trades.map(t => Number(t.amount || 0)).filter(a => a > 0);
+                        const minTrade = amounts.length ? Math.min(...amounts) : 0;
+                        const maxTrade = amounts.length ? Math.max(...amounts) : 0;
+                        const avgProfit = profitableTrades > 0 ? Math.max(0, profitVal / profitableTrades) : 0;
+                        return { tradesCount, profitableTrades, profitVal, avgProfit, minTrade, maxTrade };
                     } catch (e) {
-                        stats = { totalTrades: 'N/A', winRate: 0, wins: 'N/A', losses: 'N/A' };
+                        return { tradesCount: 0, profitableTrades: 0, profitVal, avgProfit: 0, minTrade: 0, maxTrade: 0 };
                     }
-                } else {
-                    const seed = userData.uid.hashCode() + new Date().setHours(0, 0, 0, 0);
-                    const totalTrades = Math.floor(60 + (Math.abs(userData.profit) / 1000));
-                    const winRate = 60 + (Math.random() * 25);
-                    const wins = Math.round(totalTrades * (winRate / 100));
-                    stats = { totalTrades, winRate, wins, losses: totalTrades - wins };
                 }
 
-                rating = calculateRating(stats.winRate, stats.totalTrades);
+                // Deterministic, realistic math locked to uid + today + profit bucket
+                const cacheKey = `${userData.uid}|${todayStr}|${Math.round(profitVal)}`;
+                if (pcLbStatsCache.has(cacheKey)) return pcLbStatsCache.get(cacheKey);
 
-                document.getElementById('lb-user-stat-trades').textContent = stats.totalTrades;
-                document.getElementById('lb-user-stat-winrate').textContent = `${stats.winRate.toFixed(1)}%`;
-                document.getElementById('lb-user-stat-rating').innerHTML = `${rating.toFixed(1)} <svg xmlns="http://www.w3.org/2000/svg" style="width:1em; height:1em; vertical-align:-0.1em;" viewBox="0 0 24 24"><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.46 4.73L5.82 21z"/></svg>`;
-                document.getElementById('lb-user-stat-wins').textContent = stats.wins;
-                document.getElementById('lb-user-stat-losses').textContent = stats.losses;
+                const s = hashLbStr(`${userData.uid}|${todayStr}|stats`);
+                const baseTrades = 14 + (s % 29) + Math.min(28, Math.floor(Math.abs(profitVal) / 1400));
+                const winPct = 0.62 + ((s % 22) / 100); // 62% - 83%
+                const profitableTrades = Math.max(4, Math.min(baseTrades - 1, Math.round(baseTrades * winPct)));
+                const avgProfit = profitableTrades > 0 ? (Math.abs(profitVal) / profitableTrades) : 0;
 
-                leaderboardUserProfileModal.classList.add('visible');
+                const minTiers = [5, 10, 20, 25, 50, 100, 200, 500];
+                const minIdx = Math.min(minTiers.length - 1, Math.floor(Math.abs(profitVal) / 4500) + (s % 2));
+                const minTrade = minTiers[Math.max(0, Math.min(minTiers.length - 1, minIdx))];
+                const rawMax = Math.max(minTrade * 4, Math.min(5000, Math.round((avgProfit * 2.2) / 50) * 50));
+                const maxTrade = Math.max(minTrade, rawMax);
+
+                const res = { tradesCount: baseTrades, profitableTrades, profitVal, avgProfit, minTrade, maxTrade };
+                pcLbStatsCache.set(cacheKey, res);
+                return res;
+            }
+
+            async function showUserProfilePopup(uid, anchorEl) {
+                const userData = leaderboardDataCache.find(u => u.uid === uid) || (
+                    auth.currentUser && auth.currentUser.uid === uid && currentUserData
+                        ? {
+                            uid,
+                            name: (currentUserData.nickname && currentUserData.nickname.trim()) || currentUserData.name || 'You',
+                            countryCode: currentUserData.countryCode || 'BD',
+                            profit: currentUserData.dailyProfit || 0,
+                            isBot: false
+                        }
+                        : null
+                );
+                const card = document.getElementById('pc-lb-hover-card');
+                if (!userData || !card) return;
+
+                pcLbActiveUid = uid;
+                const dName = String(userData.name || 'Trader').trim().slice(0, 15);
+                const cc = String(userData.countryCode || 'AE').toUpperCase();
+                const fullCountry = COUNTRY_FULL_NAMES[cc] || cc;
+
+                document.getElementById('pc-lbh-country').textContent = fullCountry;
+                document.getElementById('pc-lbh-name').textContent = dName;
+
+                const stats = await getTraderHoverStats(userData);
+                if (pcLbActiveUid !== uid) return;
+
+                const fmtUsd = (n) => `$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                const profitText = stats.profitVal >= 30000
+                    ? '$30,000.00+'
+                    : (stats.profitVal < 0 ? `-${fmtUsd(Math.abs(stats.profitVal))}` : fmtUsd(stats.profitVal));
+
+                document.getElementById('pc-lbh-trades').textContent = String(stats.tradesCount);
+                document.getElementById('pc-lbh-wins').textContent = String(stats.profitableTrades);
+                document.getElementById('pc-lbh-profit').textContent = profitText;
+                document.getElementById('pc-lbh-avg').textContent = fmtUsd(stats.avgProfit);
+                document.getElementById('pc-lbh-min').textContent = fmtUsd(stats.minTrade);
+                document.getElementById('pc-lbh-max').textContent = fmtUsd(stats.maxTrade);
+
+                card.classList.add('visible');
+
+                // Position right next to the leaderboard panel / hovered row on PC & Tablet
+                const viewLb = document.getElementById('view-leaderboard');
+                const anchorRect = anchorEl ? anchorEl.getBoundingClientRect() : null;
+                const lbRect = viewLb ? viewLb.getBoundingClientRect() : anchorRect;
+                const cardW = 300;
+                const cardH = card.offsetHeight || 255;
+
+                let leftPos = (lbRect ? lbRect.right : 380) + 12;
+                if (leftPos + cardW > window.innerWidth - 12) {
+                    leftPos = Math.max(12, window.innerWidth - cardW - 14);
+                }
+                let topPos = anchorRect ? (anchorRect.top - 10) : 110;
+                topPos = Math.max(66, Math.min(topPos, window.innerHeight - cardH - 14));
+
+                card.style.left = `${leftPos}px`;
+                card.style.top = `${topPos}px`;
             }
 
             async function updateUserDailyProfit(profitChange, statsDelta = {}) {
@@ -36126,8 +36165,48 @@ Please check the admin panel to approve.
                 document.getElementById('lb-help-close-btn')?.addEventListener('click', () => leaderboardHelpModal.classList.remove('visible'));
                 leaderboardHelpIconBtn.addEventListener('click', () => leaderboardHelpModal.classList.add('visible'));
                 leaderboardHelpModal.addEventListener('click', e => { if (e.target === leaderboardHelpModal || e.target.id === 'lb-help-close-btn') leaderboardHelpModal.classList.remove('visible'); });
-                leaderboardUserProfileModal.addEventListener('click', e => { if (e.target === leaderboardUserProfileModal || e.target === lbUserProfileCloseBtn) leaderboardUserProfileModal.classList.remove('visible'); });
-                // leaderboardList.addEventListener('click', e => { const item = e.target.closest('.leaderboard-item'); if (item && item.dataset.uid) showUserProfilePopup(item.dataset.uid); });
+                // PC & Tablet: Hover (mouse) or Tap/Click side trade-stats card
+                const pcLbHoverCardEl = document.getElementById('pc-lb-hover-card');
+                const handleLbHover = (rowEl) => {
+                    if (!rowEl || !rowEl.dataset.uid) return;
+                    if (pcLbHideTimer) { clearTimeout(pcLbHideTimer); pcLbHideTimer = null; }
+                    showUserProfilePopup(rowEl.dataset.uid, rowEl);
+                };
+                const scheduleLbHide = () => {
+                    if (pcLbHideTimer) clearTimeout(pcLbHideTimer);
+                    pcLbHideTimer = setTimeout(hidePcLbHoverCard, 140);
+                };
+                if (leaderboardList) {
+                    leaderboardList.addEventListener('mouseover', (e) => {
+                        const row = e.target.closest('.leaderboard-item');
+                        if (row) handleLbHover(row);
+                    });
+                    leaderboardList.addEventListener('mouseout', (e) => {
+                        const row = e.target.closest('.leaderboard-item');
+                        if (row && !row.contains(e.relatedTarget)) scheduleLbHide();
+                    });
+                    leaderboardList.addEventListener('click', (e) => {
+                        const row = e.target.closest('.leaderboard-item');
+                        if (row) { e.stopPropagation(); handleLbHover(row); }
+                    });
+                }
+                if (leaderboardMyRank) {
+                    leaderboardMyRank.addEventListener('mouseenter', () => handleLbHover(leaderboardMyRank));
+                    leaderboardMyRank.addEventListener('mouseleave', scheduleLbHide);
+                    leaderboardMyRank.addEventListener('click', (e) => { e.stopPropagation(); handleLbHover(leaderboardMyRank); });
+                }
+                if (pcLbHoverCardEl) {
+                    pcLbHoverCardEl.addEventListener('mouseenter', () => {
+                        if (pcLbHideTimer) { clearTimeout(pcLbHideTimer); pcLbHideTimer = null; }
+                    });
+                    pcLbHoverCardEl.addEventListener('mouseleave', scheduleLbHide);
+                    pcLbHoverCardEl.addEventListener('click', (e) => e.stopPropagation());
+                }
+                document.addEventListener('click', (e) => {
+                    if (pcLbHoverCardEl && pcLbHoverCardEl.classList.contains('visible') && !e.target.closest('#pc-lb-hover-card') && !e.target.closest('.leaderboard-item') && !e.target.closest('#leaderboard-my-rank')) {
+                        hidePcLbHoverCard();
+                    }
+                });
                 function handleApplyPromoCode(codeOverride) {
                     const code = (codeOverride || promoCodeInput.value).trim().toUpperCase();
                     if (!code) return;
