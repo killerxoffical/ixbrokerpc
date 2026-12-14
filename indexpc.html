@@ -10185,11 +10185,13 @@
                     "sidebar chart rightpanel"
                     "sidebar bottompos rightpanel" !important;
                 height: 100vh;
+                overflow: hidden !important;
                 background: var(--bg-color);
             }
 
             .app-nav.new-nav {
                 grid-area: sidebar;
+                position: relative !important;
                 width: 100% !important;
                 height: 100vh !important;
                 flex-direction: column !important;
@@ -10199,7 +10201,7 @@
                 border-right: var(--glass-border) !important;
                 padding-top: 10px !important;
                 gap: 5px !important;
-                z-index: 100;
+                z-index: 220 !important;
             }
 
             .app-nav.new-nav::before {
@@ -10380,13 +10382,11 @@
 
             @keyframes pcPanelSlideIn {
                 from {
-                    transform: translateX(-100%);
-                    opacity: 0;
+                    transform: translate3d(-100%, 0, 0);
                 }
 
                 to {
-                    transform: translateX(0);
-                    opacity: 1;
+                    transform: translate3d(0, 0, 0);
                 }
             }
 
@@ -10439,7 +10439,8 @@
                 height: auto !important;
                 border-right: 1px solid #313750 !important;
                 box-shadow: 8px 0 30px rgba(0, 0, 0, 0.5) !important;
-                animation: pcPanelSlideIn 0.3s ease-out !important;
+                will-change: transform;
+                animation: pcPanelSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
             }
             .page-header {
                 min-height: 58px !important;
@@ -36137,47 +36138,36 @@ Please check the admin panel to approve.
                 document.getElementById('lb-help-close-btn')?.addEventListener('click', () => leaderboardHelpModal.classList.remove('visible'));
                 leaderboardHelpIconBtn.addEventListener('click', () => leaderboardHelpModal.classList.add('visible'));
                 leaderboardHelpModal.addEventListener('click', e => { if (e.target === leaderboardHelpModal || e.target.id === 'lb-help-close-btn') leaderboardHelpModal.classList.remove('visible'); });
-                // PC & Tablet: Hover (mouse) or Tap/Click side trade-stats card
+                // PC & Tablet: Click/Tap ONLY on leaderboard row opens/toggles side trade-stats card (never on hover)
                 const pcLbHoverCardEl = document.getElementById('pc-lb-hover-card');
-                const handleLbHover = (rowEl) => {
+                const toggleLbCard = (rowEl) => {
                     if (!rowEl || !rowEl.dataset.uid) return;
-                    if (pcLbHideTimer) { clearTimeout(pcLbHideTimer); pcLbHideTimer = null; }
-                    showUserProfilePopup(rowEl.dataset.uid, rowEl);
-                };
-                const scheduleLbHide = () => {
-                    if (pcLbHideTimer) clearTimeout(pcLbHideTimer);
-                    pcLbHideTimer = setTimeout(hidePcLbHoverCard, 140);
+                    const uid = rowEl.dataset.uid;
+                    if (pcLbHoverCardEl && pcLbHoverCardEl.classList.contains('visible') && pcLbActiveUid === uid) {
+                        hidePcLbHoverCard();
+                        return;
+                    }
+                    showUserProfilePopup(uid, rowEl);
                 };
                 if (leaderboardList) {
-                    leaderboardList.addEventListener('mouseover', (e) => {
-                        const row = e.target.closest('.leaderboard-item');
-                        if (row) handleLbHover(row);
-                    });
-                    leaderboardList.addEventListener('mouseout', (e) => {
-                        const row = e.target.closest('.leaderboard-item');
-                        if (row && !row.contains(e.relatedTarget)) scheduleLbHide();
-                    });
                     leaderboardList.addEventListener('click', (e) => {
                         const row = e.target.closest('.leaderboard-item');
-                        if (row) { e.stopPropagation(); handleLbHover(row); }
+                        if (row) { e.stopPropagation(); toggleLbCard(row); }
                     });
                 }
                 if (leaderboardMyRank) {
-                    leaderboardMyRank.addEventListener('mouseenter', () => handleLbHover(leaderboardMyRank));
-                    leaderboardMyRank.addEventListener('mouseleave', scheduleLbHide);
-                    leaderboardMyRank.addEventListener('click', (e) => { e.stopPropagation(); handleLbHover(leaderboardMyRank); });
+                    leaderboardMyRank.addEventListener('click', (e) => { e.stopPropagation(); toggleLbCard(leaderboardMyRank); });
                 }
                 if (pcLbHoverCardEl) {
-                    pcLbHoverCardEl.addEventListener('mouseenter', () => {
-                        if (pcLbHideTimer) { clearTimeout(pcLbHideTimer); pcLbHideTimer = null; }
-                    });
-                    pcLbHoverCardEl.addEventListener('mouseleave', scheduleLbHide);
                     pcLbHoverCardEl.addEventListener('click', (e) => e.stopPropagation());
                 }
                 document.addEventListener('click', (e) => {
                     if (pcLbHoverCardEl && pcLbHoverCardEl.classList.contains('visible') && !e.target.closest('#pc-lb-hover-card') && !e.target.closest('.leaderboard-item') && !e.target.closest('#leaderboard-my-rank')) {
                         hidePcLbHoverCard();
                     }
+                });
+                document.querySelectorAll('.nav-btn-new, .back-btn').forEach(btn => {
+                    btn.addEventListener('click', hidePcLbHoverCard);
                 });
                 function handleApplyPromoCode(codeOverride) {
                     const code = (codeOverride || promoCodeInput.value).trim().toUpperCase();
